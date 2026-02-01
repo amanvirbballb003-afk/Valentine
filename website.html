@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Proposal</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0 10px;
+    }
+
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    img {
+      max-width: 350px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="content">
+    <h1>Will you be Valentine for Abhishek? ❤️</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <!-- Local Sounds -->
+  <audio id="errorSound" src="windows error sound.mpeg"></audio>
+  <audio id="winSound" src="winner sound.mpeg"></audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+    const errorSound = document.getElementById("errorSound");
+    const winSound = document.getElementById("winSound");
+
+    noBtn.addEventListener("click", () => {
+      errorSound.currentTime = 0;
+      errorSound.play();
+      setTimeout(() => {
+        alert("Abhishek has too much aura to say no.");
+      }, 300);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      winSound.currentTime = 0;
+      winSound.play();
+      content.innerHTML = `
+        <h1>WOW 😍</h1>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Wow Meme">
+      `;
+    });
+  </script>
+
+</body>
+</html>
